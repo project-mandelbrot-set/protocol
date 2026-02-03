@@ -40,6 +40,53 @@ MSET inverts this:
 
 This is **structural absence**: the shape of what you can do is defined by what you *actually can do*.
 
+### "Isn't That Just an Allowlist?"
+
+No. The difference is ontological, not procedural.
+
+**Allowlist Model:**
+
+```
+Agent: "I want to access X"
+System: "Is X on the allowlist?"
+         ├── Yes → Grant access
+         └── No  → "Access denied"
+```
+
+The agent knows X exists. They asked for it. The denial is a *response*—and now X is in the agent's context. They can reason about X, try workarounds, remember it for later.
+
+**MSET Model:**
+
+```
+Agent: [sees available actions: A, B, C]
+       [cannot formulate "I want X" because X is not in their reality]
+```
+
+The agent never learned X exists. There's no denial because there was never a request. The agent's context was never polluted with X.
+
+| | Allowlist | MSET |
+|---|---|---|
+| **Agent's knowledge** | Knows X exists but is blocked | Never learned X exists |
+| **Can agent reason about X?** | Yes | No |
+| **Can agent try workarounds?** | Yes (knows the target) | No (no target to work toward) |
+| **Can agent hallucinate X?** | Yes (X is in context) | No (nothing to hallucinate from) |
+| **Denial surface** | Explicit denial message | No message—X was never rendered |
+
+**The Analogy:**
+
+- **Allowlist** = A bouncer at a door. You know the VIP room exists. You see the door. You got rejected. You might try a different entrance.
+- **MSET** = The VIP room was never built into the floor plan you were shown. There's no door to find. No room to imagine accessing.
+
+**The One-Liner:**
+
+> Allowlists model what is *permitted*.  
+> MSET models what *exists*.
+
+If something isn't permitted, the agent still knows about it.  
+If something doesn't exist, the agent cannot know about it.
+
+That's not a refinement of allowlisting. That's a different ontology.
+
 ---
 
 ## Part 2: The Metaphors

@@ -24,6 +24,7 @@ Any language can implement MSET. Any domain can be modeled using MSET.
 |----------|---------|
 | [SPECIFICATION.md](./SPECIFICATION.md) | The formal protocol specification — primitives, patterns, requirements |
 | [PHILOSOPHY.md](./PHILOSOPHY.md) | The mental model and design thinking — why MSET works the way it does |
+| [INVARIANTS.md](./INVARIANTS.md) | **Essential properties** — what a language must support to host MSET |
 | [sources/](./sources/INDEX.md) | **Primary sources** — Transcripts, philosophical roots, and technical foundations for self-correction |
 
 ---

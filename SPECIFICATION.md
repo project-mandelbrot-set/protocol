@@ -8,7 +8,9 @@
 
 ## Abstract
 
-The MSET Protocol defines a framework for **capability-gated interaction** where unavailable actions are structurally absent rather than runtime-denied. This specification describes the primitives, patterns, and requirements for conforming implementations.
+The MSET Protocol defines a **perspectival capability framework** where unavailable actions are structurally absent rather than runtime-denied. Unlike allowlists (which model what is *permitted*), MSET models what *exists*—the interaction surface itself changes based on current capability.
+
+This specification describes the primitives, patterns, and requirements for conforming implementations. For essential invariants and language requirements, see [INVARIANTS.md](./INVARIANTS.md).
 
 ---
 
@@ -267,18 +269,23 @@ The executor does not resolve secrets or validate claims — that was already do
 #### 3.1.1 Requirements
 
 1. Actions lacking required grants MUST NOT appear in the available action set
-2. Attempting an unavailable action SHOULD be a compile-time error (in typed languages) or a structural impossibility (in dynamic languages)
-3. Runtime permission checks are NOT compliant with structural absence
+2. Attempting an unavailable action MUST be a compile-time error or structural impossibility at the projection boundary
+3. Runtime permission checks are NOT compliant with structural absence—there is no "access denied," there is "does not exist"
 
-#### 3.1.2 Implementation Guidance
+#### 3.1.2 Implementation Levels
 
-In statically-typed languages:
-- Use conditional types or phantom types to remove methods
+**Language-Level Implementation** (01-client, etc.):
+- Use conditional types or phantom types to remove methods from the type
 - Methods for missing grants should type as `never` or equivalent
+- The type system IS the enforcement mechanism
 
-In dynamically-typed languages:
-- Generate the action interface dynamically based on grants
-- Use proxies or metaprogramming to hide unavailable actions
+**System-Level Implementation** (Origin, etc.):
+- The rendered surface (API, website) contains only what grants permit
+- Unpermitted actions are never generated into the surface
+- The projection boundary (rendering from source of truth) IS the enforcement mechanism
+
+> [!IMPORTANT]
+> Dynamic languages (Python, JavaScript) cannot **host** MSET at the language level because they lack compile-time enforcement. However, agents using dynamic languages can be **consumers** of MSET-compliant surfaces (system-level implementations). See [INVARIANTS.md](./INVARIANTS.md) for details.
 
 ### 3.2 Resolution and Collapse
 
@@ -356,7 +363,24 @@ session.unsafe.ssh(...)  // Always visible, with guidance
 
 ## 4. Conformance
 
-### 4.1 Conformance Levels
+### 4.1 Essential Invariants
+
+Conforming implementations MUST satisfy the essential invariants defined in [INVARIANTS.md](./INVARIANTS.md):
+
+1. **Structural Absence** — Unavailable actions are unnamable/unreachable
+2. **Perspective Narrowing** — Grants produce distinct interaction surfaces
+3. **Boundary Enforcement** — Enforcement at compile-time (language) or projection (system)
+4. **Session Immutability** — Grant operations return new sessions
+5. **No Bypass** — Except through explicitly marked `.unsafe` escape hatches
+
+### 4.2 Conformance Types
+
+| Type | Description | Example |
+|------|-------------|---------|
+| **Language-Level** | Type system enforces structural absence at compile time | 01-client (TypeScript) |
+| **System-Level** | Architecture enforces structural absence at projection boundary | Origin (Git + rendered surface) |
+
+### 4.3 Conformance Levels
 
 | Level | Requirements |
 |-------|--------------|
@@ -364,13 +388,14 @@ session.unsafe.ssh(...)  // Always visible, with guidance
 | **Standard** | Minimal + Claim, Observer, Extension, mode elevation |
 | **Full** | Standard + Executor, discovery pattern, manifest format |
 
-### 4.2 Conformance Claims
+### 4.4 Conformance Claims
 
 Implementations claiming MSET conformance MUST:
 
-1. State their conformance level
-2. Implement all requirements for that level
-3. Pass the conformance test suite (when available)
+1. State their conformance type (language-level or system-level)
+2. State their conformance level (minimal, standard, full)
+3. Satisfy all essential invariants from INVARIANTS.md
+4. Pass the conformance test suite (when available)
 
 ---
 
